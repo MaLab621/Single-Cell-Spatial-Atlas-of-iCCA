@@ -1,0 +1,11 @@
+cluster,sSDN,note
+0,sSDN1:Tumor-Stromal,
+1,sSDN2:Tumor-Myeloid,
+2,sSDN3:Lymphocyte Enriched,
+3,sSDN4:Neutrophil-CD68+TAM,
+4,sSDN5:Bulk Tumor,
+5,,excluded: enriched in HNF4a+ epithelial cells lacking tumor markers
+6,sSDN7:Tumor-Stromal-Myeloid,
+7,sSDN8:Tumor-HLADR+Leu-NK,
+8,,excluded: dominated by a single sample
+9,,excluded: small cluster (723 cells)

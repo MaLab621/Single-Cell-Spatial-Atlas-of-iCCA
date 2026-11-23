@@ -1,0 +1,20 @@
+# Conda environment for gat/gatconv.py.
+# Published runs: Python 3.10, CUDA 11.3 / cuDNN 8.2.1 (NIH Biowulf).
+# [Replace the versions below with `pip list` output from the original environment.]
+name: sdn_gat
+channels:
+  - pytorch
+  - pyg
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scipy
+  - tqdm
+  - pytorch            # published: 1.x with CUDA 11.3 [confirm exact version]
+  - pyg                # torch_geometric with GATv2Conv + NeighborSampler [confirm]
+  - pytorch-cluster    # torch_cluster.random_walk
+  - pytorch-sparse     # required by NeighborSampler
+# Also tested (CPU): torch 2.14.1, torch_geometric 2.8.1, torch_cluster 1.6.3,
+# torch_sparse 0.6.18, Python 3.11.

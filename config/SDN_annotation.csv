@@ -1,0 +1,47 @@
+lineage,cluster,SDN,note
+tumor,0,SDN_T1:Bulk Tumor,
+tumor,2,SDN_T2:Tumor-Stromal,clusters 2/3/6 merged (similar neighbour composition)
+tumor,3,SDN_T2:Tumor-Stromal,clusters 2/3/6 merged
+tumor,6,SDN_T2:Tumor-Stromal,clusters 2/3/6 merged
+tumor,1,SDN_T3:Tumor-Neutrophil,
+tumor,4,SDN_T4:Tumor-Immune,
+tumor,5,SDN_T5:Tumor-CD68+TAM,
+tumor,7,SDN_T6:Tumor-HNFa+Epi,
+tumor,8,SDN_T7:Tumor-Unknown,
+tumor,9,SDN_T8:Tumor-APC-NKcell,
+tumor,10,,removed (51 cells)
+endothelial,0,SDN_E1:Immune,
+endothelial,1,SDN_E2:Tumor,
+endothelial,2,SDN_E3:CD39+Fib,
+endothelial,3,SDN_E4:CD39-Fib,
+endothelial,4,SDN_E5:Neutrophil-CD68+TAM,
+endothelial,5,SDN_E6:CD38+Bcell,
+endothelial,6,SDN_E7:CD4+Tcell,
+endothelial,7,SDN_E8:CD11c+Myeloid,
+endothelial,8,SDN_E9:HNFa+Epi,
+fibroblasts,0,SDN_F1:Stromal,
+fibroblasts,1,SDN_F2:Tumor,
+fibroblasts,2,SDN_F3:Stromal-Tcell,
+fibroblasts,3,SDN_F4:Neutrophil-CD68+TAM,
+fibroblasts,4,SDN_F5:CD38+Bcell,
+fibroblasts,5,SDN_F6:HNFa+Epi,
+fibroblasts,6,SDN_F7:Tumor-Myeloid,42 cells
+lymphocytes,0,SDN_L1:CD38+Bcell,
+lymphocytes,1,SDN_L2:CD20+Bcell,
+lymphocytes,2,SDN_L3:Stromal-Tcell,
+lymphocytes,3,SDN_L4:Tumor-Stromal-Immune,
+lymphocytes,4,SDN_L5:CD4+Tcell,
+lymphocytes,5,SDN_L6:Neutrophil-CD68+TAM,
+lymphocytes,6,SDN_L7:CD8+Tcell,
+lymphocytes,7,SDN_L8:HNFa+Epi,
+myeloids,0,SDN_M01:CD68+TAM-Neutrophil,
+myeloids,1,SDN_M02:Neutrophil,
+myeloids,2,SDN_M03:Immune-Stromal,
+myeloids,3,SDN_M04:Tumor-Neutrophil,clusters 3/10 merged
+myeloids,10,SDN_M04:Tumor-Neutrophil,clusters 3/10 merged
+myeloids,4,SDN_M05:Tumor-Stromal-Myeloid,
+myeloids,5,SDN_M06:Stromal,
+myeloids,6,SDN_M07:CD11C+Myeloid,
+myeloids,7,SDN_M08:HNFa+Epi,
+myeloids,8,SDN_M09:CD8+Tcell-CD68+CD163+TAM,
+myeloids,9,SDN_M10:CD14+Monocyte,
