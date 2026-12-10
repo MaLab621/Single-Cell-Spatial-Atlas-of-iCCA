@@ -9,7 +9,9 @@ cholangiocarcinoma* (TIGER-LC CODEX cohort). It covers three parts:
    each cell's neighbourhood.
 3. **Embedding clustering and annotation:** cell type-centric SDNs, then
    higher-order sSDNs.
-
+4. **Optional XGBoost label transfer:** train a classifier on prepared CODEX
+   four-hop neighbourhood cell-type proportions and infer sSDN labels for
+   prepared CosMx features.
 Downstream analyses (survival, permutation enrichment, MaxFuse, CosMx mapping,
 bulk RNA scoring) are not included here.
 
