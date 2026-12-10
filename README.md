@@ -12,6 +12,7 @@ cholangiocarcinoma* (TIGER-LC CODEX cohort). It covers three parts:
 4. **Optional XGBoost label transfer:** train a classifier on prepared CODEX
    four-hop neighbourhood cell-type proportions and infer sSDN labels for
    prepared CosMx features.
+   
 Downstream analyses (survival, permutation enrichment, MaxFuse, CosMx mapping,
 bulk RNA scoring) are not included here.
 
@@ -47,7 +48,7 @@ python gat/gatconv.py config/params_sSDN.json
 Rscript R/06_cluster_sSDN_embeddings.R
 ```
 
-All paths and parameters are set in `R/config.R` and `config/*.json`. The
+GAT workflow paths and parameters are set in `R/config.R` and `config/*.json`. The
 environment variables `SDN_CELL_TABLE` and `SDN_OUT_DIR` override the input
 table and output folder.
 
@@ -85,6 +86,69 @@ leaves 534,885 cells from 116 samples.
 | Epochs / batch size | 150 / 3,096 | 150 / 3,096 |
 | Training time (1× K80 GPU) | 5.8 h | 8.0 h |
 | Clustering | per lineage, 31 PCs, Louvain res 0.2 | all cells, 31 PCs, Louvain res 0.1 |
+
+## Optional XGBoost workflow: CODEX training and CosMx inference
+
+**run `07` (training) before `08` (inference)**. 
+If you already have a compatible trained model
+bundle, you can run inference alone. These scripts are a separate workflow;
+they do not run automatically after step 06 and do not require the Python GAT
+environment or a GPU.
+
+### Run from the repository root
+
+```bash
+# Requires the prepared CODEX inputs above; writes the model and test evaluation.
+Rscript R/07_XGBoost_sSDN_train.r
+
+# Requires the model plus prepared CosMx inputs above.
+Rscript R/08_XGBoost_sSDN_inference.r
+```
+
+The scripts accept environment-variable path overrides; edit these variables
+or the defaults near the top of each script to use other locations:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `XGB_TRAIN_DIR` | `3.XGboost_forsSDNprediction` | Training output directory; also the default directory for CODEX features and the inference model bundle. |
+| `XGB_CODEX_NEIGHBORS` | `$XGB_TRAIN_DIR/cellType_4hopNeighbor_CODEX.qs` | CODEX composition input. |
+| `XGB_CODEX_SEURAT` | `seurat_obj_sSDN.rds` | Annotated CODEX Seurat input. |
+| `XGB_COSMX_NEIGHBORS` | `cellType_4hopNeighbor_CosMx.qs` | CosMx composition input. |
+| `XGB_COSMX_METADATA` | `mtable_final.qs` | CosMx metadata input. |
+| `XGB_MODEL_BUNDLE` | `$XGB_TRAIN_DIR/XGBoost.model_bundle.qs` | Model read by inference; does not change the training output filename. |
+| `XGB_INFERENCE_DIR` | `3.sSDN_map` | Inference output directory. |
+
+For example, to use a separately supplied model:
+
+```bash
+XGB_MODEL_BUNDLE=/path/to/XGBoost.model_bundle.qs \
+  Rscript R/08_XGBoost_sSDN_inference.r
+```
+
+### Outputs and interpretation
+
+| Script | Output | Contents |
+|---|---|---|
+| Training | `3.XGboost_forsSDNprediction/sourceData_for_XGBoost.rdata` | Aligned predictors `X` and factor labels `group`. |
+| Training | `3.XGboost_forsSDNprediction/XGBoost.model_bundle.qs` | Classifier, label mapping and ordered feature names. |
+| Training | `3.XGboost_forsSDNprediction/Confusion_matrix.jpg` | Test-set confusion matrix plot. |
+| Training | `3.XGboost_forsSDNprediction/confusionMatrix.qs` | `caret::confusionMatrix` evaluation object. |
+| Training | `3.XGboost_forsSDNprediction/sessionInfo.txt` | R session and package versions. |
+| Inference | `3.sSDN_map/mtable_all_w_sSDN.qs` | Input metadata joined with six predictors, predicted `sSDN` and `max_prob_xgboost`. |
+| Inference | `3.sSDN_map/sessionInfo.txt` | R session and package versions. |
+
+Training uses stratified **cell-level** splits: approximately 64% training,
+16% validation and 20% final testing. Patients are not held out as groups, so
+this evaluation does not measure generalization to unseen patients. The
+classifier uses `multi:softprob`, inverse-frequency training weights raised
+to 0.1, up to 800 boosting rounds, and early stopping after 20 rounds without
+validation-log-loss improvement. The seed is 123. The accuracy comment in the
+script is a historical example, not a result reproduced by this code release.
+
+Every query feature row receives its maximum-probability class.
+`max_prob_xgboost` stores that maximum probability; **no confidence cutoff is
+applied**. Metadata cells without query features receive `sSDN = "Unknown"`
+and missing predictor/probability values. `Unknown` is not a trained class.
 
 ## Software
 
